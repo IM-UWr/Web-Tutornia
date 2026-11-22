@@ -1,0 +1,103 @@
+# Pages CMS — Web-Tutornia: strona Tutorni (/studia/tutornia, wersja angielska /en/studia/tutornia). Edytują studenci-tutorzy.
+# Przeniesiona z Web-Studia („Strony studiów”) 22.11.2026 (zlecenie 64); pola jak w tamtym formularzu, żeby zapis nie gubił danych.
+# Plan dyżurów to blok :::grafik w Treści (opis: Web-Core dok/jawny-markdown.md, „Grafik dyżurów i pary”).
+# Media (22.11.2026): jedno, we własnym folderze repozytorium (podfoldery zakłada redaktor). Na stronie pliki ze wszystkich repozytoriów są we wspólnym /pliki,
+# a ten sam plik w dwóch repozytoriach zatrzymuje budowę; własny folder repozytorium to wyklucza. Pilnuje skrypty/sprawdz_pola_cms.py (Web-Core).
+media:
+- name: tutornia
+  label: 'Media'
+  input: public/pliki/tutornia
+  output: /pliki/tutornia
+  rename: safe
+settings:
+  commit:
+    identity: user
+content:
+- name: tutornia
+  label: Tutornia
+  description: "Strona Tutorni: tekst, plan dyżurów (blok :::grafik w Treści: Sala:, Od:, Do:, potem jeden dyżur na linię) i wersja angielska (w Treści EN pusty blok :::grafik wstawia plan z wersji polskiej). Ramkę „Teraz” i kafelek w Szybkim dostępie strona liczy sama z grafiku."
+  type: file
+  path: src/content/strony/studia/tutornia.md
+  format: yaml-frontmatter
+  fields:
+    - name: tytul
+      label: Tytuł
+      type: string
+      required: true
+    - name: tytul_en
+      label: Tytuł EN
+      type: string
+    - name: opublikowany
+      label: Opublikowane — widoczne na stronie publicznej (na Podglądzie widać zawsze)
+      description: Odznacz, żeby przygotować stronę bez pokazywania jej na stronie publicznej (szkic)
+      type: boolean
+      default: true
+    - name: body
+      label: Treść
+      type: code
+      options:
+        format: markdown
+      description: "Jawny Markdown: ## rozpoczyna sekcję i pozycję spisu; {#id} zachowuje adres sekcji. Zwykły tekst jest prozą domyślnie; nie wymaga otaczających znaczników. Specjalne układy wymagają znaczników, np. :::kafelki, :::etapy, :::zakladki, :::pary (- **Etykieta:** treść), :::grafik (grafik dyżurów: Sala:, Od:, Do:, potem jeden dyżur na linię). Komentarze objaśniają bloki. Zachowaj pasujące końcowe dwukropki. Wygląd sprawdzaj po przebudowaniu strony."
+    - name: tresc_en
+      label: Treść EN
+      description: "Jawny Markdown: ## rozpoczyna sekcję i pozycję spisu; {#id} zachowuje adres sekcji. Zwykły tekst jest prozą domyślnie; nie wymaga otaczających znaczników. Specjalne układy wymagają znaczników, np. :::kafelki, :::etapy, :::zakladki, :::pary (- **Etykieta:** treść), :::grafik (pusty blok wstawia grafik z wersji polskiej). Komentarze objaśniają bloki. Zachowaj pasujące końcowe dwukropki. Wygląd sprawdzaj po przebudowaniu strony."
+      type: code
+      options:
+        format: markdown
+    - name: format_tresci
+      label: Format treści
+      type: string
+      hidden: true
+      default: jawne
+    - name: opis
+      label: Krótki opis (Google i podgląd linku)
+      description: Na samej stronie się nie wyświetla. Puste = ogólny opis serwisu.
+      type: text
+    - name: opis_en
+      label: "Krótki opis EN"
+      type: text
+    - name: haslo
+      label: Hasło na banerze (jedna linia)
+      description: "Hasło i liczby (pole „Liczby…” niżej) pokazują się na banerze tylko razem: samo hasło albo same liczby się nie wyświetlają."
+      type: string
+    - name: haslo_en
+      label: "Hasło na banerze EN"
+      type: string
+    - name: liczby
+      label: Liczby pod hasłem na banerze (tylko gdy nie da się ich policzyć z danych)
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: "{n} {etykieta}"
+      fields:
+        - name: n
+          label: Liczba (np. 8 albo 3 lata)
+          type: string
+          required: true
+        - name: n_en
+          label: "Liczba EN (puste = jak po polsku)"
+          type: string
+        - name: etykieta
+          label: Podpis
+          type: string
+          required: true
+        - name: etykieta_en
+          label: "Podpis EN"
+          type: string
+        - name: pozycja
+          type: boolean
+          hidden: true
+    - name: pasek_boczny
+      label: "Prawy pasek: spis „Na tej stronie”, menu działu czy oba (puste = domyślnie tylko spis)"
+      type: select
+      options:
+        values:
+          - name: oba
+            label: Oba (spis i menu działu)
+          - name: spis
+            label: Tylko spis „Na tej stronie”
+          - name: menu
+            label: Tylko menu działu (podstrony)
+          - name: brak
+            label: Bez prawego paska (strona na całą szerokość)

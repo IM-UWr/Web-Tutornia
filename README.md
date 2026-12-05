@@ -2,7 +2,9 @@
 
 Tutornia — strona [/studia/tutornia](https://im-uwr.github.io/Web-Podglad/studia/tutornia/) Instytutu Matematycznego UWr: tekst, plan dyżurów tutorów i wersja angielska. Edytują studenci-tutorzy.
 
-**Edycja:** https://app.pagescms.org → zaloguj się (konto GitHub albo link z zaproszenia e-mailowego) → wybierz to repozytorium → „Tutornia”.
+**Edycja:** https://app.pagescms.org/github/IM-UWr/Web-Tutornia/main (Pages CMS). Redaktor: „Continue with email” i adres,
+na który przyszło zaproszenie (konto GitHub niepotrzebne); administrator: „Continue with GitHub”. Gdy link nie działa:
+https://app.pagescms.org → zaloguj się → wybierz to repozytorium → „Tutornia”.
 Po zapisaniu strona przebuduje się sama w ciągu kilku minut (automat `.github/workflows/powiadom.yml`
 wysyła sygnał do [IM-UWr/Web-Core](https://github.com/IM-UWr/Web-Core), które buduje i publikuje całą stronę).
 
